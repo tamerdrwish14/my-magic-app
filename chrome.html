@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Surprise for you!</title>
+    <style>
+        body { background-color: black; color: red; text-align: center; font-family: sans-serif; padding-top: 50px; }
+        #warning { font-size: 50px; display: none; }
+    </style>
+</head>
+<body>
+
+    <h1 id="main-text">أهلاً يا صديقي.. عندي لك مفاجأة!</h1>
+    <button onclick="startPrank()" style="padding: 20px; font-size: 20px;">اضغط لفتح المفاجأة 🎁</button>
+
+    <div id="warning">
+        <p>⚠️ SYSTEM CRITICAL ERROR ⚠️</p>
+        <p>جاري سحب الصور والملفات...</p>
+        <p id="counter">0%</p>
+    </div>
+
+    <script>
+        function startPrank() {
+            // إخفاء الزرار وإظهار الرعب
+            document.getElementById('main-text').style.display = 'none';
+            document.querySelector('button').style.display = 'none';
+            document.getElementById('warning').style.display = 'block';
+
+            // عمل اهتزاز للموبايل (لو المتصفح يسمح)
+            if (navigator.vibrate) {
+                navigator.vibrate([500, 200, 500, 200, 500]);
+            }
+
+            // عداد وهمي
+            let count = 0;
+            let interval = setInterval(() => {
+                count++;
+                document.getElementById('counter').innerText = count + "%";
+                if (count >= 200) {
+                    clearInterval(interval);
+                    alert("تم اختراق الهاتف بنجاح! شكراً يا مصطفى 😂");
+                }
+            }, 50);
+
+            // منع المستخدم من العودة بسهولة بفتح رسائل Alert
+            setTimeout(() => {
+                while(true) {
+                    alert("لا تحاول إغلاق الصفحة.. العملية مستمرة!");
+                }
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
